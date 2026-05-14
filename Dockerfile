@@ -1,6 +1,6 @@
-FROM node:16.16.0-buster
+FROM timbru31/java-node:21-jdk-jod
 
-LABEL version="11.16.0"
+LABEL version="15.18.0"
 LABEL repository="https://github.com/davericho/firebase-action"
 LABEL homepage="https://github.com/davericho/firebase-action"
 LABEL maintainer="David Richardson<davericho@github.com> & Tristan Lee<tetris@github.com>"
@@ -10,20 +10,17 @@ LABEL com.github.actions.description="Wraps the firebase-tools CLI to enable com
 LABEL com.github.actions.icon="package"
 LABEL com.github.actions.color="gray-dark"
 
-RUN apt update && apt-get install -y jq openjdk-11-jre
+RUN apt update && apt-get install --no-install-recommends -y jq && rm -rf /var/lib/apt/lists/*
 
-RUN npm i -g npm@8.10.0
-RUN npm i -g firebase-tools@11.16.0
+RUN npm i -g npm@10.9.2 && npm cache clean --force
+RUN npm i -g firebase-tools@15.18.0 && npm cache clean --force
 
 COPY LICENSE README.md /
-
 COPY "entrypoint.sh" "/entrypoint.sh"
-
 COPY entrypoint.sh /usr/bin/
 COPY entrypoint.sh /
 
 RUN chmod +x /usr/bin/entrypoint.sh
 RUN chmod +x /entrypoint.sh
-
 ENTRYPOINT ["/entrypoint.sh"]
 CMD ["--help"]
